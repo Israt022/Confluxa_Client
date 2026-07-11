@@ -9,6 +9,7 @@ import {
     X,
     ArrowRight,
 } from "lucide-react";
+import Logo from "./Logo";
 
 const navItems = [
     { name: "Home", href: "/" },
@@ -47,22 +48,9 @@ export default function Navbar() {
         >
             <div className="mx-auto flex h-20 max-w-7xl items-center justify-between px-5 lg:px-8">
                 {/* Logo */}
-                {/* Logo */}
                 <Link href="/" className="group flex items-center gap-3">
-                    <div className="relative flex h-14 w-14 items-center justify-center overflow-hidden rounded-2xl bg-gradient-to-br from-orange-500 to-orange-400 shadow-xl transition-all duration-500 group-hover:rotate-6 group-hover:scale-110">
-                        {/* Glow */}
-                        <div className="absolute inset-0 bg-white/20 opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
-
-                        {/* Icon */}
-                        <CalendarRange
-                            size={22}
-                            className="relative z-10 text-white transition-transform duration-500 group-hover:scale-110"
-                        />
-
-                        {/* Decorative Circle */}
-                        <div className="absolute -right-2 -top-2 h-5 w-5 rounded-full bg-white/30 blur-sm" />
-                    </div>
-
+                    
+                    <Logo />
                     <div className="leading-tight">
                         <h1 className="text-2xl font-black tracking-tight">
                             <span className="bg-gradient-to-r from-orange-500 to-orange-400 bg-clip-text text-transparent">

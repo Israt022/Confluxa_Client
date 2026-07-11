@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { CalendarRange } from "lucide-react";
+import Logo from "./Logo";
 
 const quickLinks = [
   { name: "Home", href: "/" },
@@ -20,14 +21,12 @@ const companyLinks = [
 export default function Footer() {
   return (
     <footer className="border-t border-orange-100 bg-slate-950 text-slate-300">
-      <div className="mx-auto max-w-7xl px-6 py-16">
+      <div className="mx-auto max-w-7xl px-6 lg:px-9 py-16">
         <div className="grid gap-12 md:grid-cols-2 lg:grid-cols-4">
           {/* Brand */}
           <div className="lg:col-span-2">
             <Link href="/" className="flex items-center gap-3">
-              <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br from-orange-500 to-amber-400 text-white shadow-lg">
-                <CalendarRange size={22} />
-              </div>
+              <Logo />
 
               <div>
                 <h2 className="text-2xl font-bold text-white">

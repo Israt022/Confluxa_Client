@@ -47,7 +47,7 @@ const Banner = () => {
 
     {
       id: 2,
-      image: "/banner/event2.jpg",
+      image: "/banner/event4.jpg",
       title: "Elegant Events For Every Occasion",
       description:
         "From exclusive gala nights to corporate conferences, we transform your vision into extraordinary experiences.",
@@ -60,7 +60,7 @@ const Banner = () => {
 
     {
       id: 3,
-      image: "/banner/event4.jpg",
+      image: "/banner/event2.jpg",
       title: "Celebrate Every Moment In Style",
       description:
         "Experience exceptional planning, creative decoration and seamless event execution for every celebration.",
@@ -72,7 +72,7 @@ const Banner = () => {
     },
   ];
   return (
-    <div>
+    <div className='relative '>
       <Swiper
         modules={[Pagination, Autoplay]}
         pagination={{ clickable: true }}
@@ -87,7 +87,7 @@ const Banner = () => {
         {banners.map((banner) => (
           <SwiperSlide key={banner.id}>
 
-            <section className="relative h-screen min-h-[760px] overflow-hidden">
+            <section className="relative h-[65vh] min-h-[560px] max-h-[760px] overflow-hidden">
 
               {/* Background */}
 
@@ -129,13 +129,13 @@ const Banner = () => {
               {/* Content */}
 
               <div className="
-                relative
-                z-20
+                 relative
+                z-2
                 flex
                 h-full
                 items-center
-                pb-20
-                -translate-y-10
+                pt-2
+                lg:pt-2
               ">
 
                 <div className="
@@ -184,7 +184,7 @@ const Banner = () => {
                   tracking-tight
                   text-white
                   md:text-6xl
-                  lg:text-7xl
+                  lg:text-6xl
                 ">
 
                       {banner.title}
@@ -217,22 +217,21 @@ const Banner = () => {
                       flex
                       flex-wrap
                       gap-5
+                      mb-22
                     ">
-
-
                       <button className="
-                    rounded-xl
-                    bg-gradient-to-r
-                    from-orange-500
-                    to-amber-400
-                    px-8
-                    py-4
-                    font-bold
-                    text-white
-                    shadow-[0_15px_40px_rgba(249,115,22,.35)]
-                    transition
-                    hover:-translate-y-1
-                  ">
+                        rounded-xl
+                        bg-gradient-to-r
+                        from-orange-500
+                        to-amber-400
+                        px-8
+                        py-4
+                        font-bold
+                        text-white
+                        shadow-[0_15px_40px_rgba(249,115,22,.35)]
+                        transition
+                        hover:-translate-y-1"
+                      >
 
                         {banner.buttonText}
 
@@ -242,19 +241,19 @@ const Banner = () => {
 
 
                       <button className="
-                    rounded-xl
-                    border
-                    border-white/20
-                    bg-white/10
-                    px-8
-                    py-4
-                    font-semibold
-                    text-white
-                    backdrop-blur
-                    transition
-                    hover:bg-white
-                    hover:text-black
-                  ">
+                        rounded-xl
+                        border
+                        border-white/20
+                        bg-white/10
+                        px-8
+                        py-4
+                        font-semibold
+                        text-white
+                        backdrop-blur
+                        transition
+                        hover:bg-white
+                        hover:text-black
+                      ">
 
                         View Events
 
@@ -271,107 +270,85 @@ const Banner = () => {
                 </div>
 
               </div>
-
-
-
-
-              {/* Bottom Stats */}
-
-              <div className="
-                absolute
-                bottom-10
-                left-1/2
-                z-30
-                hidden
-                w-[85%]
-                max-w-5xl
-                -translate-x-1/2
-                rounded-3xl
-                border
-                border-white/20
-                bg-white/10
-                p-7
-                backdrop-blur-xl
-                lg:block"
-              >
-
-
-                <div className="
-              grid
-              grid-cols-3
-              divide-x
-              divide-white/20
-            ">
-
-
-                  <div className="text-center">
-
-                    <h3 className="
-                  text-4xl
-                  font-black
-                  text-orange-300
-                ">
-                      500+
-                    </h3>
-
-                    <p className="mt-2 text-sm text-slate-300">
-                      Luxury Events
-                    </p>
-
-                  </div>
-
-
-
-                  <div className="text-center">
-
-                    <h3 className="
-                  text-4xl
-                  font-black
-                  text-orange-300
-                ">
-                      50K+
-                    </h3>
-
-                    <p className="mt-2 text-sm text-slate-300">
-                      Happy Clients
-                    </p>
-
-                  </div>
-
-
-
-
-                  <div className="text-center">
-
-                    <h3 className="
-                  text-4xl
-                  font-black
-                  text-orange-300
-                ">
-                      10+
-                    </h3>
-
-                    <p className="mt-2 text-sm text-slate-300">
-                      Years Excellence
-                    </p>
-
-                  </div>
-
-
-
-                </div>
-
-
-              </div>
-
-
-
             </section>
 
           </SwiperSlide>
         ))}
 
       </Swiper>
+      {/* Bottom Stats */}
+      <div className="
+        absolute
+        -bottom-15
+        left-1/2
+        z-30
+        hidden
+        w-[85%]
+        max-w-5xl
+        -translate-x-1/2
+        rounded-3xl
+        border
+        border-white/20
+        bg-white/10
+        p-7
+        backdrop-blur-xl
+        lg:block"
+      >
+        <div className="
+          grid
+          grid-cols-3
+          divide-x
+          divide-white/20
+        ">
+          <div className="text-center">
+
+            <h3 className="
+          text-4xl
+          font-black
+          text-orange-300
+        ">
+              500+
+            </h3>
+
+            <p className="mt-2 text-sm text-slate-300">
+              Luxury Events
+            </p>
+
+          </div>
+
+          <div className="text-center">
+
+            <h3 className="
+          text-4xl
+          font-black
+          text-orange-300
+        ">
+              50K+
+            </h3>
+
+            <p className="mt-2 text-sm text-slate-300">
+              Happy Clients
+            </p>
+
+          </div>
+
+          <div className="text-center">
+
+            <h3 className="
+          text-4xl
+          font-black
+          text-orange-300
+        ">
+              10+
+            </h3>
+
+            <p className="mt-2 text-sm text-slate-300">
+              Years Excellence
+            </p>
+
+          </div>
+        </div>
+      </div>
     </div>
   );
 };
