@@ -12,7 +12,7 @@ const ServicesPage = () => {
                 <section className="relative h-[65vh] min-h-[560px] max-h-[760px] overflow-hidden">
                     <div >
                         <Image
-                            src="/banner/event6.jpg"
+                            src="/services.png"
                             alt="Services"
                             fill
                             priority
