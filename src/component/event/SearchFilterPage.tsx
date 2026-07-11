@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import EventCard from "./EventCard";
+import { CalendarDays, Search, Tags } from "lucide-react";
 
 const demoEvents = [
     {
@@ -56,58 +57,134 @@ const SearchFilterPage = () => {
                     </p>
                 </div>
                 {/* Filter Section */}
-                <div className="rounded-3xl bg-white p-8 shadow-lg border">
-                    <div className="grid gap-5 md:grid-cols-3">
-                        {/* Search */}
-                        <input
-                            type="text"
-                            placeholder="Search by event title..."
-                            value={search}
-                            onChange={(e)=>setSearch(e.target.value)}
-                            className="rounded-xl border px-5 py-3 outline-none focus:border-orange-500"
-                        />
-                        {/* Category */}
-                        <select
-                            value={category}
-                            onChange={(e)=>setCategory(e.target.value)}
-                            className="rounded-xl border px-5 py-3 outline-none"
+                {/* Filter Section */}
+
+                <div className="relative overflow-hidden rounded-[32px] border border-orange-100 bg-gradient-to-br from-white via-orange-50 to-orange-100 p-8 shadow-xl">
+
+
+                    {/* Glow */}
+
+                    <div className="absolute -right-20 -top-20 h-60 w-60 rounded-full bg-orange-400/20 blur-3xl" />
+                    <div className="relative z-10">
+                        {/* <div className="mb-8">
+
+                            <h2 className="text-2xl font-black text-slate-900">
+                                Find Your Perfect Event
+                            </h2>
+
+                            <p className="mt-2 text-slate-600">
+                                Search and discover events that match your interest.
+                            </p>
+
+                        </div> */}
+                        <div className="grid gap-5 md:grid-cols-3">
+                            {/* Search */}
+                            <div className="relative">
+                                <Search
+                                    size={20}
+                                    className="absolute left-4 top-3.5 text-orange-500"
+                                />
+                                <input
+                                    type="text"
+                                    placeholder="Search event title..."
+                                    value={search}
+                                    onChange={(e)=>setSearch(e.target.value)}
+                                    className="
+                                    w-full rounded-2xl 
+                                    border border-orange-100
+                                    bg-white
+                                    py-3 pl-12 pr-4
+                                    outline-none
+                                    transition
+                                    focus:ring-4
+                                    focus:ring-orange-200
+                                    "
+                                />
+                            </div>
+                            {/* Category */}
+                            <div className="relative">
+                                <Tags
+                                    size={20}
+                                    className="absolute left-4 top-3.5 text-orange-500"
+                                />
+                                <select
+                                    value={category}
+                                    onChange={(e)=>setCategory(e.target.value)}
+                                    className="
+                                    w-full rounded-2xl
+                                    border border-orange-100
+                                    bg-white
+                                    py-3 pl-12 pr-4
+                                    outline-none
+                                    focus:ring-4
+                                    focus:ring-orange-200
+                                    ">
+                                    <option value="">
+                                        All Categories
+                                    </option>
+                                    <option value="Wedding">
+                                        Wedding
+                                    </option>
+                                    <option value="Corporate">
+                                        Corporate
+                                    </option>
+                                    <option value="Birthday">
+                                        Birthday
+                                    </option>
+                                    <option value="Concert">
+                                        Concert
+                                    </option>
+                                    <option value="Conference">
+                                        Conference
+                                    </option>
+                                    <option value="Festival">
+                                        Festival
+                                    </option>
+                                </select>
+                            </div>
+                            {/* Date */}
+                            <div className="relative">
+                                <CalendarDays
+                                    size={20}
+                                    className="absolute left-4 top-3.5 text-orange-500"
+                                />
+                                <input
+                                    type="date"
+                                    value={date}
+                                    onChange={(e)=>setDate(e.target.value)}
+                                    className="
+                                    w-full rounded-2xl
+                                    border border-orange-100
+                                    bg-white
+                                    py-3 pl-12 pr-4
+                                    outline-none
+                                    focus:ring-4
+                                    focus:ring-orange-200
+                                    "
+                                />
+                            </div>
+                        </div>
+                        <button
+                            onClick={handleSearch}
+                            className="
+                            mt-7
+                            rounded-2xl
+                            bg-gradient-to-r
+                            from-orange-500
+                            to-orange-600
+                            px-10
+                            py-3.5
+                            font-bold
+                            text-white
+                            shadow-lg
+                            transition
+                            hover:scale-105
+                            hover:shadow-orange-300
+                            "
                         >
-                            <option value="">
-                                All Categories
-                            </option>
-                            <option value="Wedding">
-                                Wedding
-                            </option>
-                            <option value="Corporate">
-                                Corporate
-                            </option>
-                            <option value="Corporate">
-                                Birthday
-                            </option>
-                            <option value="Corporate">
-                                Concert
-                            </option>
-                            <option value="Corporate">
-                                Conference
-                            </option>
-                            <option value="Private">
-                                Festival
-                            </option>
-                        </select>
-                        {/* Date */}
-                        <input
-                            type="date"
-                            value={date}
-                            onChange={(e)=>setDate(e.target.value)}
-                            className="rounded-xl border px-5 py-3"
-                        />
+                            Search Events
+                        </button>
                     </div>
-                    <button
-                        onClick={handleSearch}
-                        className="mt-6 rounded-xl bg-orange-500 px-8 py-3 font-bold text-white hover:bg-orange-600"
-                    >
-                        Search Event
-                    </button>
                 </div>
                 {/* Event Cards */}
                 <div className="mt-16 grid gap-8 md:grid-cols-2 lg:grid-cols-3">
