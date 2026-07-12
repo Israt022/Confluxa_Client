@@ -10,6 +10,10 @@ import {
     ArrowRight,
 } from "lucide-react";
 import Logo from "./Logo";
+import { authClient } from "@/lib/auth-client";
+import { CgProfile } from "react-icons/cg";
+import { Avatar, Dropdown, Label } from "@heroui/react";
+import { BiLogOut } from "react-icons/bi";
 
 const navItems = [
     { name: "Home", href: "/" },
@@ -24,6 +28,9 @@ export default function Navbar() {
 
     const [mobileOpen, setMobileOpen] = useState(false);
     const [scrolled, setScrolled] = useState(false);
+    const { data: session } = authClient.useSession();
+    const user = session?.user
+    console.log(user)
 
     useEffect(() => {
         const handleScroll = () => {
@@ -38,6 +45,9 @@ export default function Navbar() {
     useEffect(() => {
         setMobileOpen(false);
     }, [pathname]);
+    const handleSignOut = async () => {
+        await authClient.signOut();
+    };
 
     return (
         <header
@@ -90,7 +100,7 @@ export default function Navbar() {
                 </nav>
 
                 {/* Right Buttons */}
-                <div className="hidden items-center gap-4 lg:flex">
+                {!user && <div className="hidden items-center gap-4 lg:flex">
                     <Link
                         href="/login"
                         className="font-medium text-slate-700 transition hover:text-orange-500"
@@ -104,15 +114,63 @@ export default function Navbar() {
                     >
                         Register
                     </Link>
+                </div>}
+                {user && (
+                    <div className="hidden items-center gap-4 md:flex">
+                    <Dropdown>
+                        <Dropdown.Trigger className="rounded-full flex gap-2 items-center">
+                        <Avatar size="sm" aria-label="Menu">
+                            <Avatar.Image
+                            referrerPolicy="no-referrer"
+                            alt={user?.name ?? "User"}
+                            src={user?.image ?? undefined}
+                            />
+                            <Avatar.Fallback>{user.name.charAt(0)}</Avatar.Fallback>
+                        </Avatar>
+                        <p className="dark:text-white">{user?.name}</p>
+                        </Dropdown.Trigger>
+                        <Dropdown.Popover>
+                        <div className="px-3 pt-3 pb-1">
+                            <div className="flex items-center gap-2">
+                            <Avatar size="sm">
+                                <Avatar.Image alt={user?.name} src={user?.image ?? undefined} />
+                                <Avatar.Fallback delayMs={600}>JD</Avatar.Fallback>
+                            </Avatar>
+                            <div className="flex flex-col gap-0">
+                                <p className="text-sm dark:text-white leading-5 font-medium">
+                                {user?.name}
+                                </p>
+                                <p className="text-xs leading-none text-muted">
+                                {user?.email}
+                                </p>
+                            </div>
+                            </div>
+                        </div>
+                        <Dropdown.Menu
+                            onAction={(key) => console.log(`Selected: ${key}`)}
+                        >
 
-                    <Link
-                        href="/events"
-                        className="inline-flex items-center gap-2 rounded-xl bg-orange-500 px-6 py-3 font-semibold text-white shadow-lg transition duration-300 hover:-translate-y-0.5 hover:bg-orange-600"
-                    >
-                        Explore
-                        <ArrowRight size={18} />
-                    </Link>
-                </div>
+                            <Dropdown.Item id="copy-link" textValue="Copy link">
+                            <CgProfile />
+                            <Link href={`/dashboard/${(user as any).role}`}>
+                                <Label>Dashboard</Label>
+                            </Link>
+                            </Dropdown.Item>
+
+                            <Dropdown.Item
+                            id="delete-file"
+                            textValue="Delete file"
+                            variant="danger"
+                            onClick={handleSignOut}
+                            >
+                            <BiLogOut />
+                            <Label>Logout</Label>
+                            </Dropdown.Item>
+                        </Dropdown.Menu>
+                        </Dropdown.Popover>
+                    </Dropdown>
+                    </div>
+                )}
 
                 {/* Mobile Button */}
                 <button
@@ -153,7 +211,7 @@ export default function Navbar() {
                         })}
                     </div>
 
-                    <div className="mt-6 space-y-3">
+                    {!user && <div className="mt-6 space-y-3">
                         <Link
                             href="/login"
                             className="block rounded-xl border border-slate-200 py-3 text-center font-medium text-slate-700 transition hover:border-orange-300 hover:text-orange-500"
@@ -167,15 +225,21 @@ export default function Navbar() {
                         >
                             Register
                         </Link>
-
-                        <Link
-                            href="/events"
-                            className="flex items-center justify-center gap-2 rounded-xl bg-orange-500 py-3 font-semibold text-white transition hover:bg-orange-600"
-                        >
-                            Explore Events
-                            <ArrowRight size={18} />
-                        </Link>
-                    </div>
+                    </div>}
+                    {
+                        user && (
+                            <div className="flex flex-col justify-center gap-2">
+                                <p className="dark:text-white">{user?.name}</p>
+                                <Link href="/auth/login"
+                                onClick={handleSignOut}
+                                >
+                                <button>
+                                    Logout
+                                </button>
+                                </Link>
+                            </div>
+                        )
+                    }
                 </div>
             </div>
         </header>
