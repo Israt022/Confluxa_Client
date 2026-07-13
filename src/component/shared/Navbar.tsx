@@ -233,18 +233,32 @@ export default function Navbar() {
                     </div>}
                     {
                         user && (
-                            <div className="flex flex-col justify-center gap-2">
-                                <p className="dark:text-white">{user?.name}</p>
-                                <Link href="/login"
+                            <div className="mt-6 space-y-3">
+                            <div className="rounded-xl bg-orange-50 p-4">
+                                <p className="font-semibold text-slate-800">
+                                {user?.name}
+                                </p>
+                                <p className="text-sm text-slate-500">
+                                {user?.email}
+                                </p>
+                            </div>
+
+                            <Link
+                                href={`/dashboard/${(user as any).role}`}
+                                className="flex items-center justify-center rounded-xl border border-orange-500 py-3 font-medium text-orange-500 transition hover:bg-orange-50"
+                            >
+                                Dashboard
+                            </Link>
+
+                            <button
                                 onClick={handleSignOut}
-                                >
-                                <button>
-                                    Logout
-                                </button>
-                                </Link>
+                                className="w-full rounded-xl border border-red-500 py-3 font-medium text-red-500 transition hover:bg-red-50"
+                            >
+                                Logout
+                            </button>
                             </div>
                         )
-                    }
+                        }
                 </div>
             </div>
         </header>
