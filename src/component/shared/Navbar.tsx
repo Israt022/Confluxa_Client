@@ -28,9 +28,10 @@ export default function Navbar() {
 
     const [mobileOpen, setMobileOpen] = useState(false);
     const [scrolled, setScrolled] = useState(false);
+    const pathName = usePathname();
     const { data: session } = authClient.useSession();
     const user = session?.user
-    console.log(user)
+    // console.log(user)
 
     useEffect(() => {
         const handleScroll = () => {
@@ -48,6 +49,10 @@ export default function Navbar() {
     const handleSignOut = async () => {
         await authClient.signOut();
     };
+    if(pathName.includes('dashboard')){
+        return null;
+    }
+
 
     return (
         <header
@@ -230,7 +235,7 @@ export default function Navbar() {
                         user && (
                             <div className="flex flex-col justify-center gap-2">
                                 <p className="dark:text-white">{user?.name}</p>
-                                <Link href="/auth/login"
+                                <Link href="/login"
                                 onClick={handleSignOut}
                                 >
                                 <button>

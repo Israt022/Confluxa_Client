@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { CalendarRange } from "lucide-react";
 import Logo from "./Logo";
+import { usePathname } from "next/navigation";
 
 const quickLinks = [
   { name: "Home", href: "/" },
@@ -19,6 +20,10 @@ const companyLinks = [
 ];
 
 export default function Footer() {
+  const pathName = usePathname();
+  if(pathName.includes('dashboard')){
+    return null;
+  }
   return (
     <footer className="border-t border-orange-100 bg-slate-950 text-slate-300">
       <div className="mx-auto max-w-7xl px-6 lg:px-9 py-16">
