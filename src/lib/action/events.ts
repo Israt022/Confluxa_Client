@@ -69,3 +69,20 @@ export const getMyEvents = async()=>{
  return res.json();
 
 }
+
+export const cancelBooking = async(id:string)=>{
+
+  const token = await getTokenServer();
+
+
+  const res = await fetch(`${baseUrl}/bookings/${id}`,{
+    method:"DELETE",
+    headers:{
+      authorization:`Bearer ${token || ""}`
+    }
+  });
+
+
+  return res.json();
+
+}
