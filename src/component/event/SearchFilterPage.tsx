@@ -1,46 +1,55 @@
 "use client";
 
+import { useRouter, useSearchParams } from "next/navigation";
 import { useState } from "react";
 import EventCard from "./EventCard";
 import { CalendarDays, Search, Tags } from "lucide-react";
+import { PaginationWithSummary } from "./PaginationWithSummary";
 
-const demoEvents = [
-    {
-        id: 1,
-        title: "Luxury Wedding Ceremony",
-        category: "Wedding",
-        date: "2026-08-15",
-        location: "Dhaka"
-    },
-    {
-        id: 2,
-        title: "Corporate Business Meetup",
-        category: "Corporate",
-        date: "2026-09-10",
-        location: "Chittagong"
-    },
-    {
-        id: 3,
-        title: "Birthday Celebration",
-        category: "Private",
-        date: "2026-10-05",
-        location: "Sylhet"
-    }
-];
+interface SearchFilterPageProps {
+  events: any[];
+  total: number;
+  totalPages: number;
+  currentPage: number;
+}
 
-const SearchFilterPage = () => {
-    const [search, setSearch] = useState("");
-    const [category, setCategory] = useState("");
-    const [date, setDate] = useState("");
+const SearchFilterPage = ({
+  events,
+  total,
+  totalPages,
+  currentPage,
+}: SearchFilterPageProps) => {
+    const router = useRouter();
+    const searchParams = useSearchParams();
+    const [search, setSearch] = useState(searchParams.get("search") || "");
+const [category, setCategory] = useState(searchParams.get("category") || "");
+const [date, setDate] = useState(searchParams.get("date") || "");
 
     const handleSearch = () => {
-        const filterData = {
-            search,
-            category,
-            date
+        const params = new URLSearchParams(searchParams.toString());
+
+        if (search) {
+            params.set("search", search);
+        } else {
+            params.delete("search");
+        }
+
+        if (category) {
+            params.set("category", category);
+        } else {
+            params.delete("category");
+        }
+
+        if (date) {
+            params.set("date", date);
+        } else {
+            params.delete("date");
+        }
+
+        params.set("page", "1");
+
+        router.push(`/events?${params.toString()}`);
         };
-        console.log("Filter Data:", filterData);
-    };
     return (
         <section className="py-24">
             <div className="mx-auto max-w-7xl px-6 lg:px-9">
@@ -89,16 +98,7 @@ const SearchFilterPage = () => {
                                     placeholder="Search event title..."
                                     value={search}
                                     onChange={(e)=>setSearch(e.target.value)}
-                                    className="
-                                    w-full rounded-2xl 
-                                    border border-orange-100
-                                    bg-white
-                                    py-3 pl-12 pr-4
-                                    outline-none
-                                    transition
-                                    focus:ring-4
-                                    focus:ring-orange-200
-                                    "
+                                    className=" w-full rounded-2xl  border border-orange-100 bg-white py-3 pl-12 pr-4 outline-none transition focus:ring-4 focus:ring-orange-200 "
                                 />
                             </div>
                             {/* Category */}
@@ -110,15 +110,7 @@ const SearchFilterPage = () => {
                                 <select
                                     value={category}
                                     onChange={(e)=>setCategory(e.target.value)}
-                                    className="
-                                    w-full rounded-2xl
-                                    border border-orange-100
-                                    bg-white
-                                    py-3 pl-12 pr-4
-                                    outline-none
-                                    focus:ring-4
-                                    focus:ring-orange-200
-                                    ">
+                                    className=" w-full rounded-2xl border border-orange-100 bg-white py-3 pl-12 pr-4 outline-none focus:ring-4 focus:ring-orange-200 ">
                                     <option value="">
                                         All Categories
                                     </option>
@@ -152,51 +144,34 @@ const SearchFilterPage = () => {
                                     type="date"
                                     value={date}
                                     onChange={(e)=>setDate(e.target.value)}
-                                    className="
-                                    w-full rounded-2xl
-                                    border border-orange-100
-                                    bg-white
-                                    py-3 pl-12 pr-4
-                                    outline-none
-                                    focus:ring-4
-                                    focus:ring-orange-200
-                                    "
-                                />
+                                    className="w-full rounded-2xl border border-orange-100 bg-white py-3 pl-12 pr-4 outline-none focus:ring-4 focus:ring-orange-200"/>
                             </div>
                         </div>
                         <button
                             onClick={handleSearch}
-                            className="
-                            mt-7
-                            rounded-2xl
-                            bg-gradient-to-r
-                            from-orange-500
-                            to-orange-600
-                            px-10
-                            py-3.5
-                            font-bold
-                            text-white
-                            shadow-lg
-                            transition
-                            hover:scale-105
-                            hover:shadow-orange-300
-                            "
-                        >
+                            className=" mt-7 rounded-2xl bg-gradient-to-r from-orange-500 to-orange-600 px-10 py-3.5 font-bold text-white shadow-lg transition hover:scale-105 hover:shadow-orange-300 ">
                             Search Events
                         </button>
                     </div>
                 </div>
                 {/* Event Cards */}
+                
                 <div className="mt-16 grid gap-8 md:grid-cols-2 lg:grid-cols-3">
                     {
-                        demoEvents.map(event=>(
+                        events.map(event=>(
                             <EventCard
-                                key={event.id}
+                                key={event._id}
                                 event={event}
                             />
+                            // <div>{event.image}</div>
                         ))
                     }
                 </div>
+                <PaginationWithSummary
+                    currentPage={currentPage}
+                    totalPages={totalPages}
+                    totalItems={total}
+                />
             </div>
         </section>
     );

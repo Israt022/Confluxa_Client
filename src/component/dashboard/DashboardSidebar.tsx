@@ -55,8 +55,19 @@ const DashboardSidebar = ({ user }: { user: User }) => {
             
             {/* Logo */}
             <Link href={'/'}>
-                <div className="border-b border-purple-500/30 pb-5">
+                <div className="border-b border-purple-500/30 pb-5 flex gap-2">
                 <Logo />
+                <div className="leading-tight">
+                        <h1 className="text-2xl font-black tracking-tight">
+                            <span className="bg-gradient-to-r from-orange-500 to-orange-400 bg-clip-text text-transparent">
+                                Confluxa
+                            </span>
+                        </h1>
+
+                        <p className="text-xs font-medium uppercase tracking-[0.3em] text-slate-500">
+                            Event Management
+                        </p>
+                    </div>
                 </div>
             </Link>
 
