@@ -1,36 +1,82 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Confluxa - Event Management Platform
 
-## Getting Started
+![Confluxa Banner](https://i.ibb.co.com/N06jY4c/event1.jpg)
 
-First, run the development server:
+## Overview
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+Confluxa is a full-stack event management platform where users can explore events, view event details, book events, and manage their activities through a personalized dashboard.
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+The project demonstrates modern frontend and backend architecture with TypeScript, secure authentication, RESTful API design, database management, responsive UI, and reusable component-based development.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+---
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Live Demo
 
-## Learn More
+🔗 Live Site: https://confluxa-client.vercel.app/
 
-To learn more about Next.js, take a look at the following resources:
+🔗 Server API: https://confluxa-server.vercel.app/
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+---
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Features
 
-## Deploy on Vercel
+### User Features
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+- Browse upcoming events
+- Search and filter events
+- View detailed event information
+- Add events to personal dashboard
+- Manage booked events
+- Secure authentication system
+- Responsive user interface
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+
+### Organizer Features
+
+- Create new events
+- Manage created events
+- View event information
+- Control event status
+
+
+### Authentication & Security
+
+- Email/password authentication
+- JWT based API protection
+- Protected routes
+- Role-based authorization
+- Secure server-side validation
+
+
+---
+
+# Technology Stack
+
+## Frontend
+
+- Next.js
+- React.js
+- TypeScript
+- Tailwind CSS
+- Hero UI
+- Lucide React
+- Swiper.js
+
+
+## Backend
+
+- Node.js
+- Express.js
+- TypeScript
+- MongoDB
+- JWT Authentication
+
+
+## Tools
+
+- Git & GitHub
+- Vercel
+- MongoDB Atlas
+- REST API
+
+
